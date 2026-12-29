@@ -25,7 +25,7 @@ Panel ini ditujukan untuk memeriksa dan memproses folder maupun file Google Driv
 3. Pilih salah satu dari **4 mode pemrosesan eksplisit** (`resize-only`, `convert-only`, `resize-convert`, `optimize-only`). UI secara otomatis menonaktifkan:
    - Kontrol resolusi saat `convert-only` atau `optimize-only` dipilih.
    - Kontrol format saat `resize-only` atau `optimize-only` dipilih.
-4. Atur target resolusi melalui dropdown preset (`244x244`, `avatar-128`, `480p`, `720p`, `1080p`, `1440p`, `4K`, `banner-1280`, atau `Custom`), input custom `width` dan `height`, serta input `scale` persen.
+4. Atur target resolusi melalui dropdown preset (`224x224`, `avatar-128`, `480p`, `720p`, `1080p`, `1440p`, `4K`, `banner-1280`, atau `Custom`), input custom `width` dan `height`, serta input `scale` persen.
 5. Atur `format`, slider `quality` (`1` sampai `100`), `fit`, `position`, warna `background` (muncul saat `fit` bernilai `contain`), dan checkbox `withoutEnlargement`.
 6. Atur opsi Google Drive:
    - `outputTarget`: `drive` (upload balik ke Drive) atau `zip` (unduh sebagai arsip `.zip`).

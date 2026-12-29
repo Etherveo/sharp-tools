@@ -8,7 +8,7 @@ Repositori: [https://github.com/Etherveo/sharp-tools](https://github.com/Etherve
 
 - **Satu core engine murni (`src/core/`)**: bebas dari logika HTTP/CLI, dipakai bersama oleh API, CLI, UI Web, dan Google Drive.
 - **4 mode pemrosesan eksplisit**: `resize-only`, `convert-only`, `resize-convert`, dan `optimize-only`.
-- **Target resolusi lengkap**: 8 preset (`244x244`, `avatar-128`, `480p`, `720p`, `1080p`, `1440p`, `4K`, `banner-1280`), 9 preset workflow (`thumb-244`, `resize-244-only`, `convert-webp`, `convert-avif`, `optimize-web`, dll.), custom `WxH`, width/height saja, serta skala persen (`1` sampai `1000`). Default: `244x244`, `fit: cover`.
+- **Target resolusi lengkap**: 8 preset (`224x224`, `avatar-128`, `480p`, `720p`, `1080p`, `1440p`, `4K`, `banner-1280`), 9 preset workflow (`thumb-224`, `resize-224-only`, `convert-webp`, `convert-avif`, `optimize-web`, dll.), custom `WxH`, width/height saja, serta skala persen (`1` sampai `1000`). Default: `224x224`, `fit: cover`.
 - **Integrasi Google Drive (3 jalur auth)**: dukung 5 format link Drive, subfolder output otomatis (`output`), folder output terpisah, mode in-place aman dengan suffix, output lokal, dan arsip ZIP.
 - **REST API Fastify + Swagger UI**: upload tunggal/batch, transformasi on-the-fly dengan cache LRU+disk dan `ETag`, job async (`202`) maupun sinkron (`wait=true`), dan Swagger UI di HTTP `/docs`.
 - **CLI `imgtool` (Commander)**: `single`, `batch`, `drive`, `preset`, dan `serve` lengkap dengan progress bar real-time, `--dry-run`, `--skip-existing`, `--overwrite`, dan `--suffix`.
@@ -61,7 +61,7 @@ sharp-tools/
 ├── docs/                     # Dokumentasi Markdown modular (terpisah dari Swagger UI /docs)
 │   ├── README.md             # Peta dokumentasi utama
 │   ├── architecture/         # overview.md, processing-modes.md
-│   ├── guides/               # getting-started.md, local-gui.md, cli-usage.md, web-ui.md, testing.md
+│   ├── guides/               # getting-started.md, local-gui.md, step-by-step-gui.md, cli-usage.md, web-ui.md, testing.md
 │   ├── api/                  # rest-reference.md, caching-and-security.md
 │   └── drive/                # overview.md, auth-setup.md
 ├── gui/                      # Lapisan Local Studio GUI terpisah (membungkus src/ tanpa mengubahnya)
@@ -107,8 +107,8 @@ npm start -- preset list
 # Satu file: resize saja ke 1080p (format asli tetap)
 npm start -- single ./foto.png ./hasil --mode resize-only --preset 1080p
 
-# Batch rekursif: resize + konversi ke 244x244 WebP q80
-npm start -- batch ./input ./output --mode resize-convert --width 244 --height 244 --fit cover --format webp --quality 80 --concurrency 4 --recursive
+# Batch rekursif: resize + konversi ke 224x224 WebP q80
+npm start -- batch ./input ./output --mode resize-convert --width 224 --height 224 --fit cover --format webp --quality 80 --concurrency 4 --recursive
 
 # Google Drive: simpan hasil ke subfolder "output" (atau pakai --zip-output / --local-output untuk mode API Key)
 npm start -- drive "https://drive.google.com/drive/folders/FOLDER_ID" --mode convert-only --format webp --output-folder hasil-webp
@@ -126,7 +126,7 @@ curl -s http://localhost:3000/api/v1/images/presets
 
 # Proses satu gambar (output biner WebP)
 curl -D - -X POST http://localhost:3000/api/v1/images/process \
-  -F "file=@./foto.png" -F "mode=resize-convert" -F "preset=244x244" -F "format=webp" -F "quality=80" \
+  -F "file=@./foto.png" -F "mode=resize-convert" -F "preset=224x224" -F "format=webp" -F "quality=80" \
   -o ./hasil.webp
 
 # Inspeksi & proses Google Drive (async 202)
@@ -150,6 +150,7 @@ Seluruh dokumentasi rinci dibagi rapi di dalam folder [`docs/`](docs/README.md) 
 | [Mode Pemrosesan & Preset (`docs/architecture/processing-modes.md`)](docs/architecture/processing-modes.md) | 4 mode eksplisit, 8 preset resolusi, 9 preset workflow, target custom, fit, format, dan manipulasi. |
 | [Panduan Memulai (`docs/guides/getting-started.md`)](docs/guides/getting-started.md) | Prasyarat, catatan Windows `npm.cmd`/`npx.cmd`, tabel lengkap `.env`, dan script `package.json` (`start`, `gui`, `start:api`). |
 | [Panduan Local Studio GUI (`docs/guides/local-gui.md`)](docs/guides/local-gui.md) | Lapisan `gui/`, launcher terpadu, 4 tab (Batch Lokal, Upload & ZIP, Drive, Galeri Preset), bridge lokal, dan aturan popup status. |
+| [Panduan Langkah Demi Langkah GUI (`docs/guides/step-by-step-gui.md`)](docs/guides/step-by-step-gui.md) | Tutorial berurutan (`Langkah 1` sampai `Langkah 10`) untuk resize massal folder dataset lokal (termasuk `224x224` CNN), plus ringkasan tab lain dan troubleshooting. |
 | [Panduan CLI (`docs/guides/cli-usage.md`)](docs/guides/cli-usage.md) | Panduan lengkap `imgtool` (`npm start -- ...`, `npm run cli -- ...`, `imgtool`): `single`, `batch`, `drive`, `preset`, `serve`. |
 | [Panduan UI Web Klasik (`docs/guides/web-ui.md`)](docs/guides/web-ui.md) | Panduan UI klasik di `/index.html` dan spesifikasi UX popup status (`1,1s` auto-close success, persistent warning/error). |
 | [Panduan Pengujian (`docs/guides/testing.md`)](docs/guides/testing.md) | Cara menjalankan test/typecheck/build, cakupan unit test, mock Drive, dan batasan uji live. |

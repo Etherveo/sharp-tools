@@ -30,9 +30,9 @@ Pengujian otomatis dirancang untuk membuktikan kontrak inti aplikasi:
    - `resize-convert` mengubah dimensi sekaligus format output.
    - `optimize-only` mempertahankan dimensi dan format asli sambil menjalankan optimasi.
 2. **Preset Resolusi dan Skala Persen**:
-   - Resolusi preset (`244x244`, `avatar-128`, `480p`, `720p`, `1080p`, `1440p`, `4K`, `banner-1280`) dan pencarian case-insensitive.
-   - Preset workflow (`thumb-244`, `resize-244-only`, `convert-webp`, `convert-avif`, `optimize-web`, dan lainnya).
-   - Target custom `WxH`, width saja, height saja, default `244x244` `cover`, serta skala persen (`scale`).
+   - Resolusi preset (`224x224`, `avatar-128`, `480p`, `720p`, `1080p`, `1440p`, `4K`, `banner-1280`) dan pencarian case-insensitive.
+   - Preset workflow (`thumb-224`, `resize-224-only`, `convert-webp`, `convert-avif`, `optimize-web`, dan lainnya).
+   - Target custom `WxH`, width saja, height saja, default `224x224` `cover`, serta skala persen (`scale`).
 3. **Validasi Magic Bytes dan Penolakan File Palsu**:
    - File teks/acak yang diberi ekstensi `.png` atau `.jpg` ditolak oleh `detectImageFromMagicBytes` dan engine melempar `UnsupportedMediaError` (`415`).
    - File melebihi batas dimensi atau piksel ditolak dengan `ValidationError` (`400`).

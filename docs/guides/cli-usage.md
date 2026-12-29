@@ -17,7 +17,7 @@ Contoh cepat memakai launcher terpadu:
 npm start -- --help
 npm start -- preset list
 npm start -- single ./foto.png ./hasil --mode resize-only --preset 1080p
-npm start -- batch ./input ./output --mode resize-convert --preset 244x244 --format webp --recursive
+npm start -- batch ./input ./output --mode resize-convert --preset 224x224 --format webp --recursive
 npm start -- drive "https://drive.google.com/drive/folders/FOLDER_ID" --mode convert-only --format webp
 npm start -- serve --port 3000
 ```
@@ -41,7 +41,7 @@ Berlaku pada `single`, `batch`, dan `drive`:
 
 | Flag | Contoh | Keterangan |
 | :--- | :--- | :--- |
-| `--preset <nama>` | `--preset 1080p` | Memakai preset resolusi (`244x244`, `avatar-128`, `480p`, `720p`, `1080p`, `1440p`, `4K`, `banner-1280`). |
+| `--preset <nama>` | `--preset 1080p` | Memakai preset resolusi (`224x224`, `avatar-128`, `480p`, `720p`, `1080p`, `1440p`, `4K`, `banner-1280`). |
 | `--size <WxH>` | `--size 800x600` | Dimensi custom `WxH` atau nama preset resolusi (contoh `--size 720p`). |
 | `--width <px>` | `--width 640` | Lebar saja; tinggi otomatis mengikuti aspek rasio asli (atau digabung dengan `--height`). |
 | `--height <px>` | `--height 480` | Tinggi saja; lebar otomatis mengikuti aspek rasio asli (atau digabung dengan `--width`). |
@@ -86,8 +86,8 @@ imgtool single ./foto.jpg ./hasil --mode optimize-only --quality 82
 Memproses direktori lokal secara paralel dengan progress bar real-time dan isolasi error per file:
 
 ```bash
-# Rekursif dengan concurrency 4, resize-convert ke 244x244 WebP q80
-imgtool batch ./input ./output --mode resize-convert --width 244 --height 244 --fit cover --format webp --quality 80 --concurrency 4 --recursive
+# Rekursif dengan concurrency 4, resize-convert ke 224x224 WebP q80
+imgtool batch ./input ./output --mode resize-convert --width 224 --height 224 --fit cover --format webp --quality 80 --concurrency 4 --recursive
 
 # Konversi seluruh gambar ke AVIF tanpa mengubah dimensi
 imgtool batch ./input ./output --mode convert-only --format avif --quality 70
@@ -123,7 +123,7 @@ imgtool drive "https://drive.google.com/drive/folders/FOLDER_ID" --mode resize-o
 imgtool drive "https://drive.google.com/drive/folders/PUBLIC_ID" --mode convert-only --format webp --local-output ./hasil-drive
 
 # Output arsip ZIP (aman digunakan saat auth API Key bersifat read-only)
-imgtool drive "https://drive.google.com/drive/folders/PUBLIC_ID" --mode resize-convert --preset 244x244 --format webp --zip-output ./hasil-drive.zip
+imgtool drive "https://drive.google.com/drive/folders/PUBLIC_ID" --mode resize-convert --preset 224x224 --format webp --zip-output ./hasil-drive.zip
 
 # Simulasi dry-run, skip-existing, atau overwrite di Drive
 imgtool drive "https://drive.google.com/drive/folders/FOLDER_ID" --mode optimize-only --dry-run
@@ -140,8 +140,8 @@ imgtool drive "https://drive.google.com/drive/folders/FOLDER_ID" --mode optimize
 imgtool preset list
 
 # Menerapkan preset workflow pada satu file atau direktori
-imgtool preset apply thumb-244 ./foto.jpg ./hasil
-imgtool preset apply resize-244-only ./input ./output
+imgtool preset apply thumb-224 ./foto.jpg ./hasil
+imgtool preset apply resize-224-only ./input ./output
 imgtool preset apply convert-webp ./input ./output
 imgtool preset apply optimize-web ./input ./output
 ```

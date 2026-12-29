@@ -12,3 +12,6 @@ credentials*.json
 instruction.md
 coverage/
 *.log
+assets/
+samples/
+127.0.0.1_3000_gui_.png

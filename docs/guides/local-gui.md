@@ -2,6 +2,8 @@
 
 **Local Studio GUI** adalah antarmuka grafis lokal untuk **Sharp Tools** yang memudahkan pemrosesan batch folder lokal, upload gambar tunggal maupun batch ZIP, integrasi Google Drive, dan penerapan preset tanpa perlu menghafal flag terminal.
 
+> **Baru pertama kali memakai GUI?** Ikuti tutorial praktis berurutan di [Panduan Langkah Demi Langkah Local Studio GUI (`step-by-step-gui.md`)](step-by-step-gui.md).
+
 ## Arsitektur Lapisan Terpisah (`gui/`)
 
 Seluruh kode Local Studio GUI ditempatkan di dalam direktori terpisah `gui/` dan hanya **membungkus modul `src/` yang sudah ada tanpa mengubah** satu file pun di dalam `src/` maupun `public/`.
@@ -42,7 +44,7 @@ Contoh penggunaan launcher terpadu untuk CLI `imgtool`:
 npm start -- --help
 npm start -- preset list
 npm start -- single ./foto.png ./hasil --mode resize-only --preset 1080p
-npm start -- batch ./input ./output --mode resize-convert --preset 244x244 --format webp --recursive
+npm start -- batch ./input ./output --mode resize-convert --preset 224x224 --format webp --recursive
 npm start -- drive "https://drive.google.com/drive/folders/FOLDER_ID" --mode convert-only --format webp
 npm start -- serve --port 3000
 ```
@@ -133,6 +135,7 @@ Setiap kali status modal berubah atau modal dibuka ulang, timer auto-close sebel
 
 - [Peta Dokumentasi (`../README.md`)](../README.md)
 - [Panduan Memulai (`getting-started.md`)](getting-started.md)
+- [Panduan Langkah Demi Langkah GUI (`step-by-step-gui.md`)](step-by-step-gui.md)
 - [Panduan CLI (`cli-usage.md`)](cli-usage.md)
 - [Panduan UI Web Klasik (`web-ui.md`)](web-ui.md)
 - [Mode Pemrosesan & Preset (`../architecture/processing-modes.md`)](../architecture/processing-modes.md)

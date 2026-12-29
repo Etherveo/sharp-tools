@@ -62,7 +62,7 @@ export function attachProcessingOptions(cmd: Command): Command {
       `Mode proses: ${SUPPORTED_MODES.join(' | ')} (default: resize-convert atau dari preset)`,
     )
     .option('--preset <name>', 'Nama preset resolusi atau preset pemrosesan')
-    .option('--size <WxH>', 'Ukuran target atau preset (contoh: 800x600, 1080p, 720p, 4K, 244x244)')
+    .option('--size <WxH>', 'Ukuran target atau preset (contoh: 800x600, 1080p, 720p, 4K, 224x224)')
     .option('--width <number>', 'Lebar target dalam piksel')
     .option('--height <number>', 'Tinggi target dalam piksel')
     .option('--scale <percent>', 'Skala persentase dari dimensi asli (1-1000)')

@@ -42,10 +42,10 @@ describe('CLI commands and options', () => {
   });
 
   it('builds process options from flags for modes, presets, --size, --scale, and rejects invalid values', () => {
-    const thumb = buildProcessOptionsFromFlags({ preset: 'thumb-244' });
+    const thumb = buildProcessOptionsFromFlags({ preset: 'thumb-224' });
     expect(thumb.mode).toBe('resize-convert');
     expect(thumb.format).toBe('webp');
-    expect(thumb.resolution?.preset).toBe('244x244');
+    expect(thumb.resolution?.preset).toBe('224x224');
 
     const resizeOnly = buildProcessOptionsFromFlags({
       mode: 'resize-only',
@@ -190,16 +190,16 @@ describe('CLI commands and options', () => {
       processingPresets: Array<{ name: string }>;
     };
     expect(parsed.resolutionPresets.length).toBe(8);
-    expect(parsed.processingPresets.some((p) => p.name === 'thumb-244')).toBe(true);
+    expect(parsed.processingPresets.some((p) => p.name === 'thumb-224')).toBe(true);
 
     const inputPath = path.join(tempDir, 'preset-in.png');
     const outputPath = path.join(tempDir, 'preset-out.webp');
     await fsp.writeFile(inputPath, await createPng(300, 300));
 
-    await program.parseAsync(['node', 'imgtool', 'preset', 'apply', 'thumb-244', inputPath, outputPath]);
+    await program.parseAsync(['node', 'imgtool', 'preset', 'apply', 'thumb-224', inputPath, outputPath]);
     const meta = await sharp(await fsp.readFile(outputPath)).metadata();
     expect(meta.format).toBe('webp');
-    expect(meta.width).toBe(244);
-    expect(meta.height).toBe(244);
+    expect(meta.width).toBe(224);
+    expect(meta.height).toBe(224);
   });
 });

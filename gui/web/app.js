@@ -14,7 +14,7 @@ const SUPPORTED_MIME_TYPES = new Set([
 ]);
 
 const FALLBACK_RESOLUTION_PRESETS = [
-  { name: '244x244', width: 244, height: 244, label: 'Square 244x244' },
+  { name: '224x224', width: 224, height: 224, label: 'Square 224x224' },
   { name: 'avatar-128', width: 128, height: 128, label: 'Avatar 128x128' },
   { name: '480p', width: 854, height: 480, label: 'SD 480p (854x480)' },
   { name: '720p', width: 1280, height: 720, label: 'HD 720p (1280x720)' },
@@ -26,14 +26,14 @@ const FALLBACK_RESOLUTION_PRESETS = [
 
 const FALLBACK_PROCESSING_PRESETS = [
   {
-    name: 'thumb-244',
-    description: 'Thumbnail 244x244 cover ke WebP (q80)',
-    options: { mode: 'resize-convert', resolution: { preset: '244x244', fit: 'cover' }, format: 'webp', quality: 80 },
+    name: 'thumb-224',
+    description: 'Thumbnail 224x224 cover ke WebP (q80)',
+    options: { mode: 'resize-convert', resolution: { preset: '224x224', fit: 'cover' }, format: 'webp', quality: 80 },
   },
   {
-    name: 'resize-244-only',
-    description: 'Resize 244x244 cover dengan format asli',
-    options: { mode: 'resize-only', resolution: { preset: '244x244', fit: 'cover' }, format: 'original' },
+    name: 'resize-224-only',
+    description: 'Resize 224x224 cover dengan format asli',
+    options: { mode: 'resize-only', resolution: { preset: '224x224', fit: 'cover' }, format: 'original' },
   },
   {
     name: 'convert-webp',
@@ -466,7 +466,7 @@ async function loadLocalInfo() {
 }
 
 function populateResolutionSelect(selectEl, presets) {
-  const previous = selectEl.value || '244x244';
+  const previous = selectEl.value || '224x224';
   clearElement(selectEl);
 
   presets.forEach((preset) => {
@@ -482,7 +482,7 @@ function populateResolutionSelect(selectEl, presets) {
   selectEl.appendChild(customOpt);
 
   const hasPrevious = Array.from(selectEl.options).some((opt) => opt.value === previous);
-  selectEl.value = hasPrevious ? previous : '244x244';
+  selectEl.value = hasPrevious ? previous : '224x224';
 }
 
 async function loadPresets() {
@@ -565,7 +565,7 @@ function syncModeControls(scope) {
     resNote.textContent = `Mode ${mode}: resolusi dinonaktifkan, dimensi asli dipertahankan.`;
     resNote.classList.add('is-notice');
   } else {
-    resNote.textContent = 'Preset default adalah 244x244 dengan fit cover.';
+    resNote.textContent = 'Preset default adalah 224x224 dengan fit cover.';
     resNote.classList.remove('is-notice');
   }
 
@@ -709,7 +709,7 @@ function readProcessingParams(scope, includeManipulations) {
         params.height = height;
       }
       if (params.width === undefined && params.height === undefined) {
-        params.preset = '244x244';
+        params.preset = '224x224';
       }
     }
 
@@ -874,7 +874,7 @@ function buildLocalCliCommand() {
         parts.push(`--height ${heightRaw}`);
       }
       if (widthRaw === '' && heightRaw === '') {
-        parts.push('--preset 244x244');
+        parts.push('--preset 224x224');
       }
     }
 

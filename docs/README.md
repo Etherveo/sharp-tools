@@ -13,6 +13,7 @@ docs/
 ├── guides/
 │   ├── getting-started.md       # Instalasi, .env, catatan Windows npm.cmd/npx.cmd, script package.json
 │   ├── local-gui.md             # Panduan Local Studio GUI (/gui/), launcher terpadu, bridge lokal, 4 tab
+│   ├── step-by-step-gui.md      # Tutorial langkah demi langkah GUI (Langkah 1-10) untuk resize dataset lokal
 │   ├── cli-usage.md             # Panduan lengkap CLI imgtool (single, batch, drive, preset, serve, semua flag)
 │   ├── web-ui.md                # Panduan UI Web klasik di /index.html dan spesifikasi UX popup status
 │   └── testing.md               # Cara menjalankan test, cakupan test, mock Drive, batasan jujur uji live Drive
@@ -32,6 +33,7 @@ docs/
 | Memahami arsitektur modul dan alur data | [Gambaran Arsitektur (`architecture/overview.md`)](architecture/overview.md) |
 | Melihat 4 mode, 8 preset resolusi, 9 preset workflow | [Mode Pemrosesan & Preset (`architecture/processing-modes.md`)](architecture/processing-modes.md) |
 | Menjalankan Local Studio GUI (4 tab, folder browser, bridge lokal) | [Panduan Local Studio GUI (`guides/local-gui.md`)](guides/local-gui.md) |
+| Tutorial langkah demi langkah GUI untuk dataset lokal (misal `224x224`) | [Panduan Langkah Demi Langkah GUI (`guides/step-by-step-gui.md`)](guides/step-by-step-gui.md) |
 | Menjalankan perintah terminal / batch script | [Panduan CLI (`guides/cli-usage.md`)](guides/cli-usage.md) |
 | Mengintegrasikan backend lewat REST API dan `curl` | [Referensi REST API (`api/rest-reference.md`)](api/rest-reference.md) |
 | Memeriksa cache ETag, SSRF, magic bytes, dan API key | [Cache & Keamanan API (`api/caching-and-security.md`)](api/caching-and-security.md) |
@@ -47,6 +49,7 @@ docs/
 - [Mode Pemrosesan & Preset (`architecture/processing-modes.md`)](architecture/processing-modes.md)
 - [Panduan Memulai (`guides/getting-started.md`)](guides/getting-started.md)
 - [Panduan Local Studio GUI (`guides/local-gui.md`)](guides/local-gui.md)
+- [Panduan Langkah Demi Langkah GUI (`guides/step-by-step-gui.md`)](guides/step-by-step-gui.md)
 - [Panduan CLI (`guides/cli-usage.md`)](guides/cli-usage.md)
 - [Panduan UI Web (`guides/web-ui.md`)](guides/web-ui.md)
 - [Panduan Pengujian (`guides/testing.md`)](guides/testing.md)

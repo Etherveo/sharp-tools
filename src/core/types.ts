@@ -9,7 +9,7 @@ export type FitMode = 'cover' | 'contain' | 'fill' | 'inside' | 'outside';
 export type PositionMode = 'center' | 'entropy' | 'attention';
 
 export type ResolutionPresetName =
-  | '244x244'
+  | '224x224'
   | 'avatar-128'
   | '480p'
   | '720p'
@@ -19,8 +19,8 @@ export type ResolutionPresetName =
   | 'banner-1280';
 
 export type ProcessingPresetName =
-  | 'thumb-244'
-  | 'resize-244-only'
+  | 'thumb-224'
+  | 'resize-224-only'
   | 'convert-webp'
   | 'convert-avif'
   | 'optimize-web'

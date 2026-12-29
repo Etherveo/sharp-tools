@@ -164,7 +164,7 @@ describe('Core image engine', () => {
   describe('resolution presets, processing presets, sizing, and fit modes', () => {
     it('supports all 8 resolution presets with exact target dimensions', async () => {
       const expectedPresets: Record<ResolutionPresetName, [number, number]> = {
-        '244x244': [244, 244],
+        '224x224': [224, 224],
         'avatar-128': [128, 128],
         '480p': [854, 480],
         '720p': [1280, 720],
@@ -199,8 +199,8 @@ describe('Core image engine', () => {
     it('supports core processing presets', async () => {
       const source = await makeImage(400, 300, 'png');
       const names = [
-        'thumb-244',
-        'resize-244-only',
+        'thumb-224',
+        'resize-224-only',
         'convert-webp',
         'convert-avif',
         'optimize-web',
@@ -211,14 +211,14 @@ describe('Core image engine', () => {
         const opts = applyProcessingPreset(name);
         const result = await processImage(source, opts);
 
-        if (name === 'thumb-244') {
+        if (name === 'thumb-224') {
           expect(result.metadata.outputFormat).toBe('webp');
-          expect(result.metadata.outputWidth).toBe(244);
-          expect(result.metadata.outputHeight).toBe(244);
-        } else if (name === 'resize-244-only') {
+          expect(result.metadata.outputWidth).toBe(224);
+          expect(result.metadata.outputHeight).toBe(224);
+        } else if (name === 'resize-224-only') {
           expect(result.metadata.outputFormat).toBe('png');
-          expect(result.metadata.outputWidth).toBe(244);
-          expect(result.metadata.outputHeight).toBe(244);
+          expect(result.metadata.outputWidth).toBe(224);
+          expect(result.metadata.outputHeight).toBe(224);
         } else if (name === 'convert-webp') {
           expect(result.metadata.outputFormat).toBe('webp');
           expect(result.metadata.outputWidth).toBe(400);
@@ -235,7 +235,7 @@ describe('Core image engine', () => {
       }
     });
 
-    it('handles custom WxH, width-only, height-only, scale 50%, and default 244x244 cover', async () => {
+    it('handles custom WxH, width-only, height-only, scale 50%, and default 224x224 cover', async () => {
       const source = await makeImage(400, 200, 'png');
 
       const sizeResult = await processImage(source, {
@@ -269,8 +269,8 @@ describe('Core image engine', () => {
       const defaultRes = await processImage(source, {
         mode: 'resize-only',
       });
-      expect(defaultRes.metadata.outputWidth).toBe(244);
-      expect(defaultRes.metadata.outputHeight).toBe(244);
+      expect(defaultRes.metadata.outputWidth).toBe(224);
+      expect(defaultRes.metadata.outputHeight).toBe(224);
     });
 
     it('handles all fit modes (cover, contain with background, inside, outside, fill) and withoutEnlargement', async () => {

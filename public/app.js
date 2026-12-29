@@ -14,7 +14,7 @@ const SUPPORTED_MIME_TYPES = new Set([
 ]);
 
 const FALLBACK_RESOLUTION_PRESETS = [
-  { name: '244x244', width: 244, height: 244, label: 'Square 244x244' },
+  { name: '224x224', width: 224, height: 224, label: 'Square 224x224' },
   { name: 'avatar-128', width: 128, height: 128, label: 'Avatar 128x128' },
   { name: '480p', width: 854, height: 480, label: 'SD 480p (854x480)' },
   { name: '720p', width: 1280, height: 720, label: 'HD 720p (1280x720)' },
@@ -307,7 +307,7 @@ async function loadHealth() {
 }
 
 function populateResolutionSelect(selectEl, presets) {
-  const previous = selectEl.value || '244x244';
+  const previous = selectEl.value || '224x224';
   clearElement(selectEl);
 
   presets.forEach((preset) => {
@@ -323,7 +323,7 @@ function populateResolutionSelect(selectEl, presets) {
   selectEl.appendChild(customOpt);
 
   const hasPrevious = Array.from(selectEl.options).some((opt) => opt.value === previous);
-  selectEl.value = hasPrevious ? previous : '244x244';
+  selectEl.value = hasPrevious ? previous : '224x224';
 }
 
 async function loadPresets() {
@@ -376,7 +376,7 @@ function syncModeControls(scope) {
     resNote.textContent = `Mode ${mode}: resolusi dinonaktifkan, dimensi asli dipertahankan.`;
     resNote.classList.add('is-notice');
   } else {
-    resNote.textContent = 'Preset default adalah 244x244 dengan fit cover.';
+    resNote.textContent = 'Preset default adalah 224x224 dengan fit cover.';
     resNote.classList.remove('is-notice');
   }
 
@@ -510,7 +510,7 @@ function readProcessingParams(scope) {
         params.height = height;
       }
       if (params.width === undefined && params.height === undefined) {
-        params.preset = '244x244';
+        params.preset = '224x224';
       }
     }
 

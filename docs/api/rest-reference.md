@@ -89,7 +89,7 @@ Field `multipart/form-data`: `file` (gambar), `mode` (`resize-only`, `convert-on
 curl -D - -X POST http://localhost:3000/api/v1/images/process \
   -F "file=@./foto.png" \
   -F "mode=resize-convert" \
-  -F "preset=244x244" \
+  -F "preset=224x224" \
   -F "fit=cover" \
   -F "position=center" \
   -F "format=webp" \
@@ -120,8 +120,8 @@ curl -X POST http://localhost:3000/api/v1/images/batch \
   -F "files=@./foto1.png" \
   -F "files=@./foto2.jpg" \
   -F "mode=resize-convert" \
-  -F "width=244" \
-  -F "height=244" \
+  -F "width=224" \
+  -F "height=224" \
   -F "fit=cover" \
   -F "format=webp" \
   -F "quality=80" \

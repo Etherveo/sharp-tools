@@ -283,7 +283,7 @@ describe('buildGuiServer and local bridge routes', () => {
     expect(relPaths).toEqual(['root.png', 'sub/deep/nested.jpg']);
   });
 
-  it('POST /api/v1/local/single-file resizes a real PNG via executeSingleFile to 244x244', async () => {
+  it('POST /api/v1/local/single-file resizes a real PNG via executeSingleFile to 224x224', async () => {
     const { app } = await createGuiApp();
     const inputPath = path.join(tempDir, 'single-in.png');
     const outputPath = path.join(tempDir, 'single-out', 'resized.png');
@@ -296,8 +296,8 @@ describe('buildGuiServer and local bridge routes', () => {
         inputPath,
         outputPath,
         mode: 'resize-only',
-        width: 244,
-        height: 244,
+        width: 224,
+        height: 224,
         fit: 'cover',
         overwrite: true,
       },
@@ -323,8 +323,8 @@ describe('buildGuiServer and local bridge routes', () => {
 
     const outBuffer = await fsp.readFile(outputPath);
     const metadata = await sharp(outBuffer).metadata();
-    expect(metadata.width).toBe(244);
-    expect(metadata.height).toBe(244);
+    expect(metadata.width).toBe(224);
+    expect(metadata.height).toBe(224);
     expect(metadata.format).toBe('png');
   });
 

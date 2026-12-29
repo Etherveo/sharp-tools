@@ -6,7 +6,7 @@ Seluruh antarmuka Sharp Tools (Core Engine, REST API, CLI, Google Drive, dan UI 
 
 | Mode | Dimensi | Format | Perilaku Engine |
 | :--- | :--- | :--- | :--- |
-| `resize-only` | Diubah ke target | Dipertahankan asli | Menjalankan `.resize(...)` (default `244x244` `fit: cover` jika target tidak diisi). Format output dipaksa sama dengan format input terdeteksi (PNG tetap PNG, JPEG tetap JPEG, WebP tetap WebP, dan seterusnya). |
+| `resize-only` | Diubah ke target | Dipertahankan asli | Menjalankan `.resize(...)` (default `224x224` `fit: cover` jika target tidak diisi). Format output dipaksa sama dengan format input terdeteksi (PNG tetap PNG, JPEG tetap JPEG, WebP tetap WebP, dan seterusnya). |
 | `convert-only` | Dipertahankan persis | Diubah ke `format` target | Tidak memanggil `.resize(...)` sama sekali. Cocok untuk konversi format dan/atau penyesuaian `quality`, `lossless`, dan `effort`. |
 | `resize-convert` | Diubah ke target | Diubah ke `format` target | Menjalankan `.resize(...)` sekaligus mengonversi ke `format` target (jika `format` diisi `original` atau kosong, mengikuti format asli). |
 | `optimize-only` | Dipertahankan persis | Dipertahankan asli | Tidak memanggil `.resize(...)` dan memaksa format sama dengan input. Fokus pada kompresi/quality dan penghapusan metadata (EXIF/ICC). |
@@ -17,7 +17,7 @@ Didefinisikan pada `RESOLUTION_PRESETS` di `src/core/presets.ts`. Pencarian nama
 
 | Nama Preset | Lebar | Tinggi | Label |
 | :--- | :--- | :--- | :--- |
-| `244x244` | `244` | `244` | Square 244x244 |
+| `224x224` | `224` | `224` | Square 224x224 |
 | `avatar-128` | `128` | `128` | Avatar 128x128 |
 | `480p` | `854` | `480` | SD 480p (854x480) |
 | `720p` | `1280` | `720` | HD 720p (1280x720) |
@@ -32,8 +32,8 @@ Didefinisikan pada `PROCESSING_PRESETS` di `src/core/presets.ts`. Preset workflo
 
 | Nama Preset | Mode | Resolusi & Fit | Format | Quality | Keterangan |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `thumb-244` | `resize-convert` | `244x244`, `cover` | `webp` | `80` | Thumbnail persegi 244x244 WebP |
-| `resize-244-only` | `resize-only` | `244x244`, `cover` | `original` | default | Resize 244x244 format asli |
+| `thumb-224` | `resize-convert` | `224x224`, `cover` | `webp` | `80` | Thumbnail persegi 224x224 WebP |
+| `resize-224-only` | `resize-only` | `224x224`, `cover` | `original` | default | Resize 224x224 format asli |
 | `convert-webp` | `convert-only` | asli | `webp` | `80` | Konversi WebP tanpa resize |
 | `convert-avif` | `convert-only` | asli | `avif` | `65` | Konversi AVIF tanpa resize |
 | `optimize-web` | `optimize-only` | asli | `original` | `82` | Optimasi format asli + strip metadata |
@@ -50,7 +50,7 @@ Fungsi `resolveEffectiveResolution` mengevaluasi sumber target dimensi dalam uru
 2. **`scale`**: persentase dari dimensi asli, bernilai `1` sampai `1000` (contoh `50` menghasilkan setengah lebar dan tinggi).
 3. **`size`**: string `WxH` seperti `800x600` atau `800X600`, atau nama preset resolusi.
 4. **`width` dan/atau `height`**: bilangan bulat positif dalam piksel. Jika hanya satu sisi diisi, sisi lainnya dihitung otomatis mengikuti aspek rasio asli.
-5. **Default**: jika tidak ada satu pun parameter di atas, target menjadi `244x244`, `fit: 'cover'`, `position: 'center'`, `withoutEnlargement: false`.
+5. **Default**: jika tidak ada satu pun parameter di atas, target menjadi `224x224`, `fit: 'cover'`, `position: 'center'`, `withoutEnlargement: false`.
 
 ### Opsi `fit`
 

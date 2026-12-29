@@ -20,7 +20,7 @@ export interface ResolutionPresetDefinition {
 export const RESOLUTION_PRESETS: Readonly<
   Record<ResolutionPresetName, ResolutionPresetDefinition>
 > = Object.freeze({
-  '244x244': Object.freeze({ name: '244x244', width: 244, height: 244, label: 'Square 244x244' }),
+  '224x224': Object.freeze({ name: '224x224', width: 224, height: 224, label: 'Square 224x224' }),
   'avatar-128': Object.freeze({
     name: 'avatar-128',
     width: 128,
@@ -59,25 +59,25 @@ export interface ProcessingPresetDefinition {
 export const PROCESSING_PRESETS: Readonly<
   Record<ProcessingPresetName, ProcessingPresetDefinition>
 > = Object.freeze({
-  'thumb-244': Object.freeze({
-    name: 'thumb-244',
-    description: '244x244 cover thumbnail converted to WebP (q80)',
+  'thumb-224': Object.freeze({
+    name: 'thumb-224',
+    description: '224x224 cover thumbnail converted to WebP (q80)',
     options: Object.freeze({
       mode: 'resize-convert' as const,
-      resolution: Object.freeze({ preset: '244x244', fit: 'cover' as const }),
+      resolution: Object.freeze({ preset: '224x224', fit: 'cover' as const }),
       format: 'webp' as const,
       quality: 80,
-      presetName: 'thumb-244' as const,
+      presetName: 'thumb-224' as const,
     }),
   }),
-  'resize-244-only': Object.freeze({
-    name: 'resize-244-only',
-    description: '244x244 cover resize keeping original format',
+  'resize-224-only': Object.freeze({
+    name: 'resize-224-only',
+    description: '224x224 cover resize keeping original format',
     options: Object.freeze({
       mode: 'resize-only' as const,
-      resolution: Object.freeze({ preset: '244x244', fit: 'cover' as const }),
+      resolution: Object.freeze({ preset: '224x224', fit: 'cover' as const }),
       format: 'original' as const,
-      presetName: 'resize-244-only' as const,
+      presetName: 'resize-224-only' as const,
     }),
   }),
   'convert-webp': Object.freeze({
@@ -319,13 +319,13 @@ export function resolveEffectiveResolution(
   }
 
   return {
-    width: 244,
-    height: 244,
+    width: 224,
+    height: 224,
     fit,
     position,
     background,
     withoutEnlargement,
-    source: 'default:244x244',
+    source: 'default:224x224',
   };
 }
 
