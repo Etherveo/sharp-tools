@@ -104,11 +104,13 @@ Semua variabel berikut divalidasi oleh Zod pada `src/config/index.ts`.
 | :--- | :--- | :--- |
 | `dev` | `npm run dev` | Menjalankan server Fastify mode development (`tsx watch src/api/index.ts`). |
 | `build` | `npm run build` | Mengompilasi TypeScript ke `dist/` (`tsc`). |
-| `start` | `npm run start` | Menjalankan server produksi dari hasil build (`node dist/api/index.js`). |
-| `cli` | `npm run cli -- <argumen>` | Menjalankan CLI dari source TypeScript (`tsx src/cli/index.ts`). |
+| `start` | `npm run start` | Launcher terpadu (`tsx gui/launcher.ts`): tanpa argumen membuka **Local Studio GUI** di `http://127.0.0.1:3000/gui/`; dengan argumen (`npm start -- <perintah-cli>`) meneruskan ke CLI `imgtool`. |
+| `start:api` | `npm run start:api` | Menjalankan server REST API produksi dari hasil build (`node dist/api/index.js`). |
+| `gui` | `npm run gui` | Membuka Local Studio GUI sekaligus mencoba membuka browser otomatis (`tsx gui/server.ts --open`). |
+| `cli` | `npm run cli -- <argumen>` | Menjalankan CLI langsung dari source TypeScript (`tsx src/cli/index.ts`). |
 | `test` | `npm run test` | Menjalankan seluruh test Vitest sekali jalan (`vitest run`). |
 | `test:watch` | `npm run test:watch` | Menjalankan Vitest dalam mode watch. |
-| `typecheck` | `npm run typecheck` | Memeriksa tipe TypeScript tanpa emit file (`tsc --noEmit`). |
+| `typecheck` | `npm run typecheck` | Memeriksa tipe TypeScript di `src/` dan `gui/` tanpa emit file (`tsc --noEmit && tsc -p gui/tsconfig.json --noEmit`). |
 
 ## Verifikasi Instalasi Cepat
 
@@ -120,23 +122,28 @@ npm run test
 npm run start
 ```
 
-Saat server aktif:
+Saat Local Studio GUI aktif (`npm run start`, default bind `127.0.0.1`):
 
-- UI Web: `http://localhost:3000/`
-- Health Check: `http://localhost:3000/health`
-- Swagger UI: `http://localhost:3000/docs`
+- Local Studio GUI: `http://127.0.0.1:3000/gui/` (path `/` otomatis mengarah `302` ke `/gui/`).
+- UI Web klasik: `http://127.0.0.1:3000/index.html`
+- Health Check: `http://127.0.0.1:3000/health`
+- Swagger UI: `http://127.0.0.1:3000/docs`
+
+Untuk menjalankan REST API produksi saja (hasil build `dist/`), gunakan `npm run start:api` (Windows PowerShell: `npm.cmd run start:api`).
 
 ## Menggunakan Binary `imgtool`
 
-Field `bin` pada `package.json` memetakan perintah `imgtool` ke `./dist/cli/index.js`. Setelah menjalankan `npm run build`, Anda dapat menjalankannya dengan salah satu cara berikut:
+Field `bin` pada `package.json` memetakan perintah `imgtool` ke `./dist/cli/index.js`. Anda dapat menjalankan CLI dengan salah satu cara berikut (ganti `npm` dengan `npm.cmd` bila memakai Windows PowerShell yang membatasi `npm.ps1`):
 
-- Langsung via Node: `node dist/cli/index.js --help`
-- Link global lokal: `npm link` lalu jalankan `imgtool --help`
+- Lewat launcher terpadu: `npm start -- --help`
 - Langsung dari source (tanpa build): `npm run cli -- --help`
+- Langsung via Node (setelah `npm run build`): `node dist/cli/index.js --help`
+- Link global lokal: `npm link` lalu jalankan `imgtool --help`
 
 ## Dokumen Terkait (Relevant Documents)
 
 - [Peta Dokumentasi (`../README.md`)](../README.md)
+- [Panduan Local Studio GUI (`local-gui.md`)](local-gui.md)
 - [Panduan CLI (`cli-usage.md`)](cli-usage.md)
 - [Panduan UI Web (`web-ui.md`)](web-ui.md)
 - [Panduan Pengujian (`testing.md`)](testing.md)

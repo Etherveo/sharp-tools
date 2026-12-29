@@ -4,11 +4,25 @@ CLI Sharp Tools dibangun menggunakan **Commander** dan berbagi core engine yang 
 
 ## Cara Menjalankan
 
+> **Catatan Windows PowerShell:** bila `npm` atau `npx` terkena error `ExecutionPolicy` pada `npm.ps1`, gunakan **`npm.cmd`** dan **`npx.cmd`**.
+
+- **Lewat launcher terpadu**: `npm start -- <subcommand> [opsi]` (Windows PowerShell: `npm.cmd start -- <subcommand> [opsi]`). Tanpa argumen, `npm start` membuka **Local Studio GUI** di `http://127.0.0.1:3000/gui/`.
 - **Dari source TypeScript**: `npm run cli -- <subcommand> [opsi]` (Windows PowerShell: `npm.cmd run cli -- <subcommand> [opsi]`).
 - **Setelah build**: `node dist/cli/index.js <subcommand> [opsi]`.
 - **Global (setelah `npm link`)**: `imgtool <subcommand> [opsi]`.
 
-Contoh di bawah menggunakan `imgtool`; Anda selalu dapat menggantinya dengan `npm.cmd run cli --`.
+Contoh cepat memakai launcher terpadu:
+
+```bash
+npm start -- --help
+npm start -- preset list
+npm start -- single ./foto.png ./hasil --mode resize-only --preset 1080p
+npm start -- batch ./input ./output --mode resize-convert --preset 244x244 --format webp --recursive
+npm start -- drive "https://drive.google.com/drive/folders/FOLDER_ID" --mode convert-only --format webp
+npm start -- serve --port 3000
+```
+
+Contoh rinci di bawah menggunakan `imgtool`; Anda selalu dapat menggantinya dengan `npm start --` (`npm.cmd start --`) atau `npm run cli --` (`npm.cmd run cli --`).
 
 ## Ringkasan Subcommand
 
@@ -155,6 +169,7 @@ Setelah proses selesai, CLI mencetak ringkasan berikut:
 
 - [Peta Dokumentasi (`../README.md`)](../README.md)
 - [Panduan Memulai (`getting-started.md`)](getting-started.md)
+- [Panduan Local Studio GUI (`local-gui.md`)](local-gui.md)
 - [Mode Pemrosesan & Preset (`../architecture/processing-modes.md`)](../architecture/processing-modes.md)
 - [Ringkasan Google Drive (`../drive/overview.md`)](../drive/overview.md)
 - [Setup Auth Google Drive (`../drive/auth-setup.md`)](../drive/auth-setup.md)

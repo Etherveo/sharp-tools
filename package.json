@@ -9,11 +9,13 @@
   "scripts": {
     "dev": "tsx watch src/api/index.ts",
     "build": "tsc",
-    "start": "node dist/api/index.js",
+    "start": "tsx gui/launcher.ts",
+    "start:api": "node dist/api/index.js",
+    "gui": "tsx gui/server.ts --open",
     "cli": "tsx src/cli/index.ts",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit && tsc -p gui/tsconfig.json --noEmit"
   },
   "dependencies": {
     "@fastify/cors": "^11.4.3",

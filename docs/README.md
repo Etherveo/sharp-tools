@@ -12,8 +12,9 @@ docs/
 │   └── processing-modes.md      # 4 mode eksplisit, 8 preset resolusi, 9 preset workflow, manipulasi & format
 ├── guides/
 │   ├── getting-started.md       # Instalasi, .env, catatan Windows npm.cmd/npx.cmd, script package.json
+│   ├── local-gui.md             # Panduan Local Studio GUI (/gui/), launcher terpadu, bridge lokal, 4 tab
 │   ├── cli-usage.md             # Panduan lengkap CLI imgtool (single, batch, drive, preset, serve, semua flag)
-│   ├── web-ui.md                # Panduan UI Web di / dan spesifikasi UX popup status
+│   ├── web-ui.md                # Panduan UI Web klasik di /index.html dan spesifikasi UX popup status
 │   └── testing.md               # Cara menjalankan test, cakupan test, mock Drive, batasan jujur uji live Drive
 ├── api/
 │   ├── rest-reference.md        # Referensi seluruh endpoint Fastify, contoh curl lengkap, Swagger /docs
@@ -30,12 +31,13 @@ docs/
 | Baru pertama kali memasang proyek | [Panduan Memulai (`guides/getting-started.md`)](guides/getting-started.md) |
 | Memahami arsitektur modul dan alur data | [Gambaran Arsitektur (`architecture/overview.md`)](architecture/overview.md) |
 | Melihat 4 mode, 8 preset resolusi, 9 preset workflow | [Mode Pemrosesan & Preset (`architecture/processing-modes.md`)](architecture/processing-modes.md) |
+| Menjalankan Local Studio GUI (4 tab, folder browser, bridge lokal) | [Panduan Local Studio GUI (`guides/local-gui.md`)](guides/local-gui.md) |
 | Menjalankan perintah terminal / batch script | [Panduan CLI (`guides/cli-usage.md`)](guides/cli-usage.md) |
 | Mengintegrasikan backend lewat REST API dan `curl` | [Referensi REST API (`api/rest-reference.md`)](api/rest-reference.md) |
 | Memeriksa cache ETag, SSRF, magic bytes, dan API key | [Cache & Keamanan API (`api/caching-and-security.md`)](api/caching-and-security.md) |
 | Memahami format link dan strategi output Google Drive | [Ringkasan Google Drive (`drive/overview.md`)](drive/overview.md) |
 | Menyiapkan Service Account, OAuth2, atau API Key | [Setup Auth Google Drive (`drive/auth-setup.md`)](drive/auth-setup.md) |
-| Menggunakan UI Web dan aturan popup status | [Panduan UI Web (`guides/web-ui.md`)](guides/web-ui.md) |
+| Menggunakan UI Web klasik di `/index.html` dan aturan popup status | [Panduan UI Web (`guides/web-ui.md`)](guides/web-ui.md) |
 | Menjalankan pengujian otomatis dan cek batasan mock | [Panduan Pengujian (`guides/testing.md`)](guides/testing.md) |
 
 ## Dokumen Terkait (Relevant Documents)
@@ -44,6 +46,7 @@ docs/
 - [Gambaran Arsitektur (`architecture/overview.md`)](architecture/overview.md)
 - [Mode Pemrosesan & Preset (`architecture/processing-modes.md`)](architecture/processing-modes.md)
 - [Panduan Memulai (`guides/getting-started.md`)](guides/getting-started.md)
+- [Panduan Local Studio GUI (`guides/local-gui.md`)](guides/local-gui.md)
 - [Panduan CLI (`guides/cli-usage.md`)](guides/cli-usage.md)
 - [Panduan UI Web (`guides/web-ui.md`)](guides/web-ui.md)
 - [Panduan Pengujian (`guides/testing.md`)](guides/testing.md)
