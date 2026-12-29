@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Sharp Tools: antarmuka web untuk pemrosesan gambar modular berbasis Sharp, Fastify, dan Google Drive."
+    />
+    <title>Sharp Tools · Pemroses Gambar Modular</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="4" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <path d="M21 15l-5-5L5 21" />
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <h1 class="brand-title">Sharp Tools</h1>
+            <p class="brand-subtitle">Engine pemrosesan gambar modular · Sharp + Fastify</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div id="health-badge" class="status-pill status-pill--neutral" role="status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="health-badge-text">Memeriksa status Drive...</span>
+          </div>
+          <a class="header-link" href="/docs" target="_blank" rel="noopener noreferrer">
+            Dokumentasi API
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 13L13 7M13 7H8M13 7V12" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <nav class="tab-bar" role="tablist" aria-label="Pilih sumber gambar">
+        <button
+          id="tab-btn-drive"
+          class="tab-button is-active"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-drive"
+          data-tab="drive"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+          </svg>
+          <span>Google Drive</span>
+        </button>
+        <button
+          id="tab-btn-upload"
+          class="tab-button"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-upload"
+          data-tab="upload"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          <span>Upload Gambar Langsung</span>
+        </button>
+      </nav>
+
+      <!-- TAB 1: GOOGLE DRIVE -->
+      <section id="panel-drive" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-drive">
+        <div id="drive-auth-banner" class="alert-banner alert-banner--warning" hidden>
+          <div class="alert-banner-icon" aria-hidden="true">!</div>
+          <div class="alert-banner-body">
+            <strong id="drive-auth-banner-title">Akses Google Drive terbatas</strong>
+            <p id="drive-auth-banner-text"></p>
+          </div>
+          <button id="drive-use-zip-btn" class="btn btn-secondary btn-sm" type="button" hidden>
+            Gunakan Output ZIP
+          </button>
+        </div>
+
+        <div class="workspace-grid">
+          <form id="drive-form" class="card form-column" novalidate>
+            <div class="card-section">
+              <div class="section-head">
+                <h2>Sumber Google Drive</h2>
+                <p>Masukkan link folder atau file Google Drive (mendukung URL folder, file/view, open?id, uc?id, atau ID polos).</p>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="drive-url">Link atau ID Google Drive</label>
+                <div class="input-action-row">
+                  <input
+                    id="drive-url"
+                    name="driveUrl"
+                    type="text"
+                    class="input"
+                    placeholder="https://drive.google.com/drive/folders/..."
+                    autocomplete="off"
+                    required
+                  />
+                  <button id="drive-inspect-btn" class="btn btn-secondary" type="button">
+                    Periksa Link
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-section">
+              <div class="section-head">
+                <h2>Mode Pemrosesan</h2>
+                <p>Pilih perilaku eksplisit untuk dimensi dan format output.</p>
+              </div>
+
+              <div class="mode-grid" data-scope="drive">
+                <label class="mode-card is-selected">
+                  <input type="radio" name="driveMode" value="resize-convert" checked />
+                  <span class="mode-card-title">resize-convert</span>
+                  <span class="mode-card-desc">Ubah dimensi sekaligus konversi format.</span>
+                </label>
+                <label class="mode-card">
+                  <input type="radio" name="driveMode" value="resize-only" />
+                  <span class="mode-card-title">resize-only</span>
+                  <span class="mode-card-desc">Ubah dimensi saja. Format asli dipertahankan.</span>
+                </label>
+                <label class="mode-card">
+                  <input type="radio" name="driveMode" value="convert-only" />
+                  <span class="mode-card-title">convert-only</span>
+                  <span class="mode-card-desc">Konversi format atau kualitas. Dimensi tetap.</span>
+                </label>
+                <label class="mode-card">
+                  <input type="radio" name="driveMode" value="optimize-only" />
+                  <span class="mode-card-title">optimize-only</span>
+                  <span class="mode-card-desc">Optimasi kompresi. Dimensi dan format tetap.</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="card-section">
+              <div class="section-head">
+                <h2>Target Resolusi</h2>
+                <p id="drive-resolution-note">Preset default adalah 244x244 dengan fit cover.</p>
+              </div>
+
+              <div id="drive-resolution-controls" class="fieldset-group">
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label class="field-label" for="drive-preset">Preset Resolusi</label>
+                    <select id="drive-preset" class="select">
+                      <option value="244x244" selected>244x244 (Square 244x244)</option>
+                      <option value="avatar-128">avatar-128 (128x128)</option>
+                      <option value="480p">480p (854x480)</option>
+                      <option value="720p">720p (1280x720)</option>
+                      <option value="1080p">1080p (1920x1080)</option>
+                      <option value="1440p">1440p (2560x1440)</option>
+                      <option value="4K">4K (3840x2160)</option>
+                      <option value="banner-1280">banner-1280 (1280x720)</option>
+                      <option value="custom">Custom (Lebar / Tinggi / Skala)</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label class="field-label" for="drive-scale">Skala Persen (%)</label>
+                    <input id="drive-scale" class="input tabular" type="number" min="1" max="1000" step="1" placeholder="Contoh: 50" />
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label class="field-label" for="drive-width">Lebar Custom (px)</label>
+                    <input id="drive-width" class="input tabular" type="number" min="1" max="16384" step="1" placeholder="Otomatis jika kosong" />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="drive-height">Tinggi Custom (px)</label>
+                    <input id="drive-height" class="input tabular" type="number" min="1" max="16384" step="1" placeholder="Otomatis jika kosong" />
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label class="field-label" for="drive-fit">Fit</label>
+                    <select id="drive-fit" class="select">
+                      <option value="cover" selected>cover</option>
+                      <option value="contain">contain</option>
+                      <option value="fill">fill</option>
+                      <option value="inside">inside</option>
+                      <option value="outside">outside</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="drive-position">Position</label>
+                    <select id="drive-position" class="select">
+                      <option value="center" selected>center</option>
+                      <option value="entropy">entropy</option>
+                      <option value="attention">attention</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div id="drive-background-wrap" class="field" hidden>
+                  <label class="field-label" for="drive-background-text">Warna Background (fit contain)</label>
+                  <div class="color-row">
+                    <input id="drive-background-picker" class="color-picker" type="color" value="#ffffff" aria-label="Pilih warna background" />
+                    <input id="drive-background-text" class="input tabular" type="text" value="#ffffff" placeholder="#ffffff" />
+                  </div>
+                </div>
+
+                <label class="checkbox-row">
+                  <input id="drive-without-enlargement" type="checkbox" />
+                  <span>Jangan perbesar gambar yang lebih kecil (<code>withoutEnlargement</code>)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="card-section">
+              <div class="section-head">
+                <h2>Format dan Kualitas</h2>
+                <p id="drive-format-note">Atur format output, kualitas kompresi, dan opsi encoding.</p>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label class="field-label" for="drive-format">Format Output</label>
+                  <select id="drive-format" class="select">
+                    <option value="webp" selected>webp</option>
+                    <option value="avif">avif</option>
+                    <option value="jpeg">jpeg</option>
+                    <option value="png">png</option>
+                    <option value="tiff">tiff</option>
+                    <option value="gif">gif</option>
+                    <option value="original">original</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="drive-effort">Effort (opsional)</label>
+                  <input id="drive-effort" class="input tabular" type="number" min="0" max="9" step="1" placeholder="Default server (4)" />
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="range-head">
+                  <label class="field-label" for="drive-quality">Kualitas Kompresi</label>
+                  <span id="drive-quality-value" class="tabular metric-pill">80</span>
+                </div>
+                <input id="drive-quality" class="range" type="range" min="1" max="100" value="80" />
+              </div>
+
+              <label class="checkbox-row">
+                <input id="drive-lossless" type="checkbox" />
+                <span>Gunakan mode lossless (bila format mendukung)</span>
+              </label>
+            </div>
+
+            <div class="card-section">
+              <div class="section-head">
+                <h2>Pengaturan Output Drive</h2>
+                <p>Tentukan tujuan penyimpanan hasil, struktur subfolder, dan kebijakan overwrite.</p>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label class="field-label" for="drive-output-target">Target Output</label>
+                  <select id="drive-output-target" class="select">
+                    <option value="drive" selected>Upload balik ke Google Drive</option>
+                    <option value="zip">Unduh sebagai arsip ZIP</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="drive-concurrency">Concurrency</label>
+                  <input id="drive-concurrency" class="input tabular" type="number" min="1" max="8" step="1" value="4" />
+                </div>
+              </div>
+
+              <div id="drive-destination-fields" class="fieldset-group">
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label class="field-label" for="drive-output-folder">Nama Subfolder Output</label>
+                    <input id="drive-output-folder" class="input" type="text" value="output" placeholder="output" />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="drive-suffix">Suffix Nama File (opsional)</label>
+                    <input id="drive-suffix" class="input" type="text" placeholder="Contoh: _resized atau _webp" />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="drive-output-url">Link Folder Output Terpisah (opsional)</label>
+                  <input id="drive-output-url" class="input" type="text" placeholder="Kosongkan untuk memakai subfolder di dalam folder input" />
+                </div>
+
+                <label class="checkbox-row">
+                  <input id="drive-in-place" type="checkbox" />
+                  <span>Mode in-place (simpan di folder yang sama dengan suffix agar file asli tidak tertimpa)</span>
+                </label>
+              </div>
+
+              <div class="checkbox-grid">
+                <label class="checkbox-row">
+                  <input id="drive-recursive" type="checkbox" checked />
+                  <span>Rekursif ke subfolder</span>
+                </label>
+                <label class="checkbox-row">
+                  <input id="drive-skip-existing" type="checkbox" checked />
+                  <span>Lewati file yang sudah ada</span>
+                </label>
+                <label class="checkbox-row">
+                  <input id="drive-overwrite" type="checkbox" />
+                  <span>Timpa file output lama (overwrite)</span>
+                </label>
+                <label class="checkbox-row">
+                  <input id="drive-dry-run" type="checkbox" />
+                  <span>Dry run (simulasi tanpa upload)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-footer">
+              <button id="drive-submit-btn" class="btn btn-primary btn-lg" type="submit">
+                Proses Google Drive
+              </button>
+            </div>
+          </form>
+
+          <div class="results-column">
+            <!-- Inspect Card -->
+            <div class="card panel-card">
+              <div class="panel-card-head">
+                <h2>Hasil Inspeksi Link</h2>
+                <span id="drive-inspect-badge" class="badge badge--neutral">Belum diperiksa</span>
+              </div>
+
+              <div id="drive-inspect-empty" class="empty-state">
+                <p>Klik <strong>Periksa Link</strong> untuk melihat jenis item, jumlah gambar, total ukuran, dan daftar file sebelum memproses.</p>
+              </div>
+
+              <div id="drive-inspect-content" hidden>
+                <div class="inspect-header">
+                  <div>
+                    <h3 id="drive-inspect-name" class="inspect-name"></h3>
+                    <p id="drive-inspect-meta" class="inspect-meta"></p>
+                  </div>
+                  <a id="drive-inspect-link" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener noreferrer" hidden>
+                    Buka di Drive
+                  </a>
+                </div>
+
+                <div class="stats-grid stats-grid--3">
+                  <div class="stat-box">
+                    <span class="stat-label">Jumlah Gambar</span>
+                    <span id="drive-inspect-count" class="stat-value tabular">0</span>
+                  </div>
+                  <div class="stat-box">
+                    <span class="stat-label">Total Ukuran</span>
+                    <span id="drive-inspect-size" class="stat-value tabular">0 B</span>
+                  </div>
+                  <div class="stat-box">
+                    <span class="stat-label">Akses Auth</span>
+                    <span id="drive-inspect-auth" class="stat-value">-</span>
+                  </div>
+                </div>
+
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Path File</th>
+                        <th class="col-num">Ukuran</th>
+                      </tr>
+                    </thead>
+                    <tbody id="drive-inspect-files"></tbody>
+                  </table>
+                </div>
+                <p id="drive-inspect-more" class="muted-note" hidden></p>
+              </div>
+            </div>
+
+            <!-- Job Progress & Summary Card -->
+            <div class="card panel-card">
+              <div class="panel-card-head">
+                <h2>Progres &amp; Ringkasan Job</h2>
+                <span id="drive-job-badge" class="badge badge--neutral">Siap</span>
+              </div>
+
+              <div id="drive-job-empty" class="empty-state">
+                <p>Belum ada job pemrosesan yang berjalan. Tekan <strong>Proses Google Drive</strong> untuk memulai.</p>
+              </div>
+
+              <div id="drive-job-progress-wrap" hidden>
+                <div class="progress-meta">
+                  <span id="drive-job-current-file" class="progress-file">Menyiapkan antrean...</span>
+                  <span id="drive-job-percent" class="tabular progress-percent">0%</span>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="drive-progress-bar">
+                  <div id="drive-progress-fill" class="progress-fill" style="width: 0%"></div>
+                </div>
+                <p id="drive-job-counters" class="muted-note tabular">0 / 0 file diproses</p>
+              </div>
+
+              <div id="drive-job-summary" hidden>
+                <div class="stats-grid stats-grid--4">
+                  <div class="stat-box">
+                    <span class="stat-label">Sukses</span>
+                    <span id="sum-succeeded" class="stat-value stat-value--success tabular">0</span>
+                  </div>
+                  <div class="stat-box">
+                    <span class="stat-label">Dilewati</span>
+                    <span id="sum-skipped" class="stat-value stat-value--warning tabular">0</span>
+                  </div>
+                  <div class="stat-box">
+                    <span class="stat-label">Gagal</span>
+                    <span id="sum-failed" class="stat-value stat-value--error tabular">0</span>
+                  </div>
+                  <div class="stat-box">
+                    <span class="stat-label">Hemat Ruang</span>
+                    <span id="sum-saved" class="stat-value stat-value--accent tabular">0%</span>
+                  </div>
+                </div>
+
+                <div class="size-compare-bar">
+                  <span>Ukuran: <strong id="sum-input-size" class="tabular">0 B</strong> menjadi <strong id="sum-output-size" class="tabular">0 B</strong></span>
+                  <span class="muted-sep" aria-hidden="true">·</span>
+                  <span>Durasi: <strong id="sum-duration" class="tabular">0 ms</strong></span>
+                </div>
+
+                <div id="drive-result-actions" class="action-row" hidden>
+                  <a id="drive-result-folder-link" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener noreferrer" hidden>
+                    Buka Folder Hasil di Drive
+                  </a>
+                  <a id="drive-result-zip-link" class="btn btn-primary btn-sm" href="#" hidden>
+                    Unduh Arsip ZIP
+                  </a>
+                </div>
+
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>File</th>
+                        <th>Status</th>
+                        <th class="col-num">Sebelum</th>
+                        <th class="col-num">Sesudah</th>
+                        <th class="col-num">Hemat</th>
+                      </tr>
+                    </thead>
+                    <tbody id="drive-result-files"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: DIRECT UPLOAD -->
+      <section id="panel-upload" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-upload" hidden>
+        <div class="workspace-grid">
+          <form id="upload-form" class="card form-column" novalidate>
+            <div class="card-section">
+              <div class="section-head">
+                <h2>Pilih Gambar</h2>
+                <p>Seret dan lepas satu file gambar, atau pilih dari komputer Anda (validasi tipe di klien dan magic bytes di server).</p>
+              </div>
+
+              <div id="upload-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Pilih atau seret file gambar ke sini">
+                <input id="upload-file" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/tiff,image/gif" hidden />
+                <div class="dropzone-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                  </svg>
+                </div>
+                <p id="upload-dropzone-title" class="dropzone-title">Klik untuk memilih gambar atau seret ke area ini</p>
+                <p id="upload-dropzone-sub" class="dropzone-sub">Format didukung: JPEG, PNG, WebP, AVIF, TIFF, GIF</p>
+              </div>
+
+              <div id="upload-selected-info" class="selected-file-chip" hidden>
+                <span id="upload-selected-name" class="selected-file-name"></span>
+                <span id="upload-selected-meta" class="selected-file-meta tabular"></span>
+                <button id="upload-clear-btn" class="chip-clear-btn" type="button" aria-label="Hapus file pilihan">Hapus</button>
+              </div>
+            </div>
+
+            <div class="card-section">
+              <div class="section-head">
+                <h2>Mode Pemrosesan</h2>
+                <p>Pilih mode eksplisit agar dimensi dan format hasil sesuai kebutuhan.</p>
+              </div>
+
+              <div class="mode-grid" data-scope="upload">
+                <label class="mode-card is-selected">
+                  <input type="radio" name="uploadMode" value="resize-convert" checked />
+                  <span class="mode-card-title">resize-convert</span>
+                  <span class="mode-card-desc">Ubah dimensi sekaligus konversi format.</span>
+                </label>
+                <label class="mode-card">
+                  <input type="radio" name="uploadMode" value="resize-only" />
+                  <span class="mode-card-title">resize-only</span>
+                  <span class="mode-card-desc">Ubah dimensi saja. Format asli dipertahankan.</span>
+                </label>
+                <label class="mode-card">
+                  <input type="radio" name="uploadMode" value="convert-only" />
+                  <span class="mode-card-title">convert-only</span>
+                  <span class="mode-card-desc">Konversi format atau kualitas. Dimensi tetap.</span>
+                </label>
+                <label class="mode-card">
+                  <input type="radio" name="uploadMode" value="optimize-only" />
+                  <span class="mode-card-title">optimize-only</span>
+                  <span class="mode-card-desc">Optimasi kompresi. Dimensi dan format tetap.</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="card-section">
+              <div class="section-head">
+                <h2>Target Resolusi</h2>
+                <p id="upload-resolution-note">Preset default adalah 244x244 dengan fit cover.</p>
+              </div>
+
+              <div id="upload-resolution-controls" class="fieldset-group">
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label class="field-label" for="upload-preset">Preset Resolusi</label>
+                    <select id="upload-preset" class="select">
+                      <option value="244x244" selected>244x244 (Square 244x244)</option>
+                      <option value="avatar-128">avatar-128 (128x128)</option>
+                      <option value="480p">480p (854x480)</option>
+                      <option value="720p">720p (1280x720)</option>
+                      <option value="1080p">1080p (1920x1080)</option>
+                      <option value="1440p">1440p (2560x1440)</option>
+                      <option value="4K">4K (3840x2160)</option>
+                      <option value="banner-1280">banner-1280 (1280x720)</option>
+                      <option value="custom">Custom (Lebar / Tinggi / Skala)</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label class="field-label" for="upload-scale">Skala Persen (%)</label>
+                    <input id="upload-scale" class="input tabular" type="number" min="1" max="1000" step="1" placeholder="Contoh: 50" />
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label class="field-label" for="upload-width">Lebar Custom (px)</label>
+                    <input id="upload-width" class="input tabular" type="number" min="1" max="16384" step="1" placeholder="Otomatis jika kosong" />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="upload-height">Tinggi Custom (px)</label>
+                    <input id="upload-height" class="input tabular" type="number" min="1" max="16384" step="1" placeholder="Otomatis jika kosong" />
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label class="field-label" for="upload-fit">Fit</label>
+                    <select id="upload-fit" class="select">
+                      <option value="cover" selected>cover</option>
+                      <option value="contain">contain</option>
+                      <option value="fill">fill</option>
+                      <option value="inside">inside</option>
+                      <option value="outside">outside</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="upload-position">Position</label>
+                    <select id="upload-position" class="select">
+                      <option value="center" selected>center</option>
+                      <option value="entropy">entropy</option>
+                      <option value="attention">attention</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div id="upload-background-wrap" class="field" hidden>
+                  <label class="field-label" for="upload-background-text">Warna Background (fit contain)</label>
+                  <div class="color-row">
+                    <input id="upload-background-picker" class="color-picker" type="color" value="#ffffff" aria-label="Pilih warna background" />
+                    <input id="upload-background-text" class="input tabular" type="text" value="#ffffff" placeholder="#ffffff" />
+                  </div>
+                </div>
+
+                <label class="checkbox-row">
+                  <input id="upload-without-enlargement" type="checkbox" />
+                  <span>Jangan perbesar gambar yang lebih kecil (<code>withoutEnlargement</code>)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="card-section">
+              <div class="section-head">
+                <h2>Format dan Kualitas</h2>
+                <p id="upload-format-note">Atur format output, kualitas kompresi, dan opsi encoding.</p>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label class="field-label" for="upload-format">Format Output</label>
+                  <select id="upload-format" class="select">
+                    <option value="webp" selected>webp</option>
+                    <option value="avif">avif</option>
+                    <option value="jpeg">jpeg</option>
+                    <option value="png">png</option>
+                    <option value="tiff">tiff</option>
+                    <option value="gif">gif</option>
+                    <option value="original">original</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="upload-effort">Effort (opsional)</label>
+                  <input id="upload-effort" class="input tabular" type="number" min="0" max="9" step="1" placeholder="Default server (4)" />
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="range-head">
+                  <label class="field-label" for="upload-quality">Kualitas Kompresi</label>
+                  <span id="upload-quality-value" class="tabular metric-pill">80</span>
+                </div>
+                <input id="upload-quality" class="range" type="range" min="1" max="100" value="80" />
+              </div>
+
+              <label class="checkbox-row">
+                <input id="upload-lossless" type="checkbox" />
+                <span>Gunakan mode lossless (bila format mendukung)</span>
+              </label>
+            </div>
+
+            <div class="card-section">
+              <div class="section-head">
+                <h2>Manipulasi Tambahan</h2>
+                <p>Opsi pemrosesan ekstra untuk satu gambar sebelum disimpan.</p>
+              </div>
+
+              <div class="checkbox-grid">
+                <label class="checkbox-row">
+                  <input id="upload-auto-rotate" type="checkbox" checked />
+                  <span>Auto-rotate EXIF</span>
+                </label>
+                <label class="checkbox-row">
+                  <input id="upload-grayscale" type="checkbox" />
+                  <span>Grayscale</span>
+                </label>
+                <label class="checkbox-row">
+                  <input id="upload-flip" type="checkbox" />
+                  <span>Flip (vertikal)</span>
+                </label>
+                <label class="checkbox-row">
+                  <input id="upload-flop" type="checkbox" />
+                  <span>Flop (horizontal)</span>
+                </label>
+                <label class="checkbox-row">
+                  <input id="upload-keep-metadata" type="checkbox" />
+                  <span>Pertahankan metadata EXIF/ICC</span>
+                </label>
+                <label class="checkbox-row">
+                  <input id="upload-sharpen-check" type="checkbox" />
+                  <span>Sharpen (pertajam)</span>
+                </label>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label class="field-label" for="upload-blur">Blur Sigma (0.3 sampai 1000)</label>
+                  <input id="upload-blur" class="input tabular" type="number" min="0.3" max="1000" step="0.1" placeholder="Kosong = nonaktif" />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="upload-sharpen-sigma">Sharpen Sigma (opsional)</label>
+                  <input id="upload-sharpen-sigma" class="input tabular" type="number" min="0.1" max="100" step="0.1" placeholder="Default saat aktif" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-footer">
+              <button id="upload-submit-btn" class="btn btn-primary btn-lg" type="submit">
+                Proses Gambar
+              </button>
+            </div>
+          </form>
+
+          <div class="results-column">
+            <div class="card panel-card">
+              <div class="panel-card-head">
+                <h2>Perbandingan Asli vs Hasil</h2>
+                <a id="upload-download-btn" class="btn btn-primary btn-sm" href="#" download hidden>
+                  Unduh Hasil
+                </a>
+              </div>
+
+              <div id="upload-preview-empty" class="empty-state">
+                <p>Pilih gambar di panel kiri dan tekan <strong>Proses Gambar</strong> untuk melihat hasil perbandingan serta metrik penghematan ukuran.</p>
+              </div>
+
+              <div id="upload-preview-content" hidden>
+                <div class="compare-grid">
+                  <figure class="compare-pane">
+                    <figcaption class="compare-label">Gambar Asli</figcaption>
+                    <div class="image-stage">
+                      <img id="upload-orig-img" alt="Pratinjau gambar asli" />
+                    </div>
+                    <p id="upload-orig-meta" class="compare-meta tabular">-</p>
+                  </figure>
+
+                  <figure class="compare-pane">
+                    <figcaption class="compare-label">Hasil Pemrosesan</figcaption>
+                    <div id="upload-out-stage" class="image-stage">
+                      <img id="upload-out-img" alt="Pratinjau gambar hasil" hidden />
+                      <span id="upload-out-placeholder" class="stage-placeholder">Belum diproses</span>
+                    </div>
+                    <p id="upload-out-meta" class="compare-meta tabular">-</p>
+                  </figure>
+                </div>
+
+                <div id="upload-metrics-panel" class="stats-grid stats-grid--4" hidden>
+                  <div class="stat-box">
+                    <span class="stat-label">Format</span>
+                    <span id="metric-format" class="stat-value">-</span>
+                  </div>
+                  <div class="stat-box">
+                    <span class="stat-label">Dimensi Hasil</span>
+                    <span id="metric-dimensions" class="stat-value tabular">-</span>
+                  </div>
+                  <div class="stat-box">
+                    <span class="stat-label">Ukuran Hasil</span>
+                    <span id="metric-size" class="stat-value tabular">-</span>
+                  </div>
+                  <div class="stat-box">
+                    <span class="stat-label">Hemat Ruang</span>
+                    <span id="metric-saved" class="stat-value stat-value--accent tabular">-</span>
+                  </div>
+                </div>
+
+                <p id="upload-output-filename" class="muted-note" hidden></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- MANDATORY SINGLE STATUS MODAL -->
+    <div
+      id="status-modal"
+      class="modal-backdrop"
+      data-state="processing"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="status-modal-title"
+      aria-describedby="status-modal-message"
+      hidden
+    >
+      <div class="modal-card">
+        <div class="modal-icon-wrap" aria-hidden="true">
+          <div class="modal-spinner"></div>
+          <svg class="modal-icon modal-icon--success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <svg class="modal-icon modal-icon--warning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+            <line x1="12" y1="9" x2="12" y2="13" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          <svg class="modal-icon modal-icon--error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="15" y1="9" x2="9" y2="15" />
+            <line x1="9" y1="9" x2="15" y2="15" />
+          </svg>
+        </div>
+
+        <h2 id="status-modal-title" class="modal-title">Memproses...</h2>
+        <p id="status-modal-message" class="modal-message" aria-live="assertive">Mohon tunggu sebentar.</p>
+
+        <div id="status-modal-progress" class="modal-progress" hidden>
+          <div class="progress-track">
+            <div id="status-modal-progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <span id="status-modal-progress-text" class="tabular muted-note">0%</span>
+        </div>
+
+        <div id="status-modal-countdown" class="modal-countdown" hidden>
+          <div id="status-modal-countdown-bar" class="modal-countdown-bar"></div>
+        </div>
+
+        <div id="status-modal-actions" class="modal-actions" hidden>
+          <button id="status-modal-close" class="btn btn-secondary" type="button">Tutup</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

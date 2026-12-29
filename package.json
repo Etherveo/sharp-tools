@@ -1,0 +1,44 @@
+{
+  "name": "sharp-tools",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Modular image processing engine (REST API, CLI, Web UI, Google Drive) powered by Sharp and TypeScript",
+  "bin": {
+    "imgtool": "./dist/cli/index.js"
+  },
+  "scripts": {
+    "dev": "tsx watch src/api/index.ts",
+    "build": "tsc",
+    "start": "node dist/api/index.js",
+    "cli": "tsx src/cli/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.4.3",
+    "@fastify/multipart": "^10.1.10",
+    "@fastify/rate-limit": "^11.3.1",
+    "@fastify/static": "^11.0.0",
+    "@fastify/swagger": "^9.10.0",
+    "@fastify/swagger-ui": "^6.1.5",
+    "archiver": "^8.0.0",
+    "commander": "^15.1.0",
+    "dotenv": "^18.0.10",
+    "fastify": "^5.12.10",
+    "googleapis": "^191.0.0",
+    "lru-cache": "^11.6.8",
+    "p-limit": "^7.3.3",
+    "pino": "^10.4.0",
+    "sharp": "^0.35.6",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/archiver": "^8.0.0",
+    "@types/node": "^26.6.12",
+    "pino-pretty": "^13.2.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
